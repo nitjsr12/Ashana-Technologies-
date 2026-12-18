@@ -1,0 +1,41 @@
+---
+title: "Next.js App Router Patterns We Use in Client Projects"
+description: "How Ashana Technologies structures Next.js apps for static content, metadata, and performance without a separate CMS."
+slug: "nextjs-development"
+date: "2026-12-10"
+author: "Ashana Technologies"
+category: "Web Development"
+tags:
+  - Next.js
+  - React
+  - Development
+featuredImage: "/images/blog/nextjs-development.svg"
+published: true
+featured: true
+---
+
+The App Router in Next.js is our default for marketing sites and content-heavy products. This article explains the patterns we reach for when everything should stay in the repository—no external CMS, no database for editorial content.
+
+## Server Components as the default
+
+We start with React Server Components for layouts, listings, and data reads. Client Components are reserved for search boxes, filters, animations, and browser-only tools. That split keeps bundles small and makes caching behavior predictable on hosts like Vercel.
+
+## Colocate content with code
+
+Blog posts, service copy, pricing tiers, and portfolio entries live in typed files or MDX under `content/`. `generateStaticParams` and `generateMetadata` turn those sources into HTML and social cards at build time. When marketing adds an article, they add a file—not a deployment pipeline to a headless API.
+
+## Metadata and social previews
+
+Each route exports metadata from a single config (`site.ts`) plus page-level titles and descriptions. Open Graph images can be static assets or generated routes. Canonical URLs are set per article so syndicated links consolidate correctly.
+
+## Performance habits
+
+Partial prerendering and static generation are preferred for public pages. Images use `next/image` with explicit sizes. We set performance budgets early—especially for hero media and third-party scripts (kept minimal on marketing sites).
+
+## What we avoid on brochure sites
+
+We do not add authentication, admin dashboards, or lead databases to simple marketing properties unless the client explicitly scopes backend work. WhatsApp CTAs and static forms keep enquiry flows honest and lightweight.
+
+## Summary
+
+Next.js fits Ashana’s frontend-only architecture: typed data, MDX articles, static tools, and clear metadata—engineered for India and international audiences without pretending every site needs a complex backend on day one.

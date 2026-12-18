@@ -1,0 +1,45 @@
+---
+title: "Website Performance Checklist for Marketing Sites"
+description: "Core Web Vitals-minded steps for faster Next.js marketing sites—published by Ashana Technologies."
+slug: "website-performance"
+date: "2026-12-17"
+author: "Ashana Technologies"
+category: "Performance"
+tags:
+  - Performance
+  - Core Web Vitals
+  - Next.js
+featuredImage: "/images/blog/website-performance.svg"
+published: true
+featured: true
+---
+
+Performance is a feature users feel before they read a headline. This checklist reflects how Ashana Technologies reviews marketing sites before launch.
+
+## Measure with field and lab data
+
+Use Lighthouse for diagnostics and Search Console’s Core Web Vitals report for field data when the site is live. Lab scores alone can mislead if production traffic patterns differ.
+
+## Images and media
+
+Serve correctly sized images with modern formats where supported. Heroes should not ship multi-megabyte videos autoplaying on mobile. Lazy-load below-the-fold media; prioritize LCP assets.
+
+## Fonts and CSS
+
+Self-host or subset fonts. Limit weight variants. Tailwind and component libraries still need pruning—unused CSS should not ship at scale.
+
+## JavaScript discipline
+
+Defer non-critical scripts. Keep interactive islands small. Animation libraries are gated behind user preference (`prefers-reduced-motion`) when they affect large regions.
+
+## Caching and hosting
+
+Static pages should cache aggressively at the edge. Set sensible cache headers for assets. Verify HTML is not cached incorrectly during rapid content iterations.
+
+## Third-party scripts
+
+Each analytics or chat widget is a performance tax. Add them deliberately with owner approval and monitor main-thread impact after install.
+
+## Summary
+
+Faster sites support SEO, ads quality, and conversion. Ashana engineers performance into templates rather than bolting it on after a redesign—measurable, maintainable, and realistic for your hosting choice.
